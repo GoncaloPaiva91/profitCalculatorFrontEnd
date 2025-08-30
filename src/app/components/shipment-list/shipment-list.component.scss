@@ -1,0 +1,13 @@
+.table-container {
+  max-height: calc(3 * 48px + 56px); /* 3 data rows * row height + header height */
+  overflow-y: auto;
+  display: block;
+}
+
+/* Make header sticky */
+.mat-header-cell {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

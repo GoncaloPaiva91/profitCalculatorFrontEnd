@@ -1,0 +1,21 @@
+.inline {
+  margin: 16px;
+
+  .dachser-logo {
+    #logo {
+      position: static;
+      width: 10%;
+      margin: 8px;
+    }
+  }
+  .inline-title {
+    span {
+      .center-title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,48 @@
+<div class="profit-container">
+  <div class="flex">
+    <div class="flex-form">
+      <div class="row-select-id">
+        <mat-spinner *ngIf="loadingOnChangedShipmentId"></mat-spinner>
+        <mat-form-field appearance="outline">
+          <mat-label>Shipment Id</mat-label>
+          <mat-select [(ngModel)]="selectedShipmentId" name="shipmentId" (selectionChange)="onChanged($event)">
+            <mat-option *ngFor="let shipment of shipmentsId" [value]="shipment.id">
+              {{ shipment.id }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- TODO: PUT THIS IN A COMPONENT APART -->
+      <!-- TODO: IMPROVE LAYOUT SCSS-->
+      <div class="row">
+        <mat-form-field appearance="outline" class="small">
+          <mat-label>Income</mat-label>
+          <input matInput [(ngModel)]="income" name="income" type="number" min="0" [disabled]="!selectedShipmentId">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Cost</mat-label>
+          <input matInput [(ngModel)]="cost" name="cost" type="number" min="0" [disabled]="!selectedShipmentId">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Additional Cost</mat-label>
+          <input matInput [(ngModel)]="additionalCost" name="additionalCost" type="number" min="0"
+            [disabled]="!selectedShipmentId">
+        </mat-form-field>
+
+        <div class="row-button">
+          <mat-spinner *ngIf="loadingOnAddShipmentValues"></mat-spinner>
+          <button mat-raised-button color="primary" (click)="addShipmentValues()" [disabled]="!income || !cost">
+            Calcular
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="flex-table">
+      <app-shipment-list [data]="profitData"></app-shipment-list>
+    </div>
+  </div>
+
+</div>
